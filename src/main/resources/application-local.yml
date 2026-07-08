@@ -1,0 +1,18 @@
+spring:
+  cache:
+    type: simple
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+
+app:
+  cors:
+    allowed-origin: http://localhost:4200
+
+scraper:
+  api:
+    base-url: https://api.scraperapi.com
+    api-key: ${SCRAPER_API_KEY}
