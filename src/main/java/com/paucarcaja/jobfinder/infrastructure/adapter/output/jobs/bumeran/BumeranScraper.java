@@ -41,11 +41,17 @@ public class BumeranScraper {
             page.navigate(
                     url,
                     new Page.NavigateOptions()
-                            .setWaitUntil(WaitUntilState.NETWORKIDLE)
+                            .setWaitUntil(WaitUntilState.DOMCONTENTLOADED)
                             .setTimeout(20_000)
             );
 
+            log.info("Title: {}", page.title());
+
             page.waitForTimeout(3_000);
+            String html = page.content();
+
+            log.info(html.substring(0, Math.min(html.length(), 3000)));
+            log.info("Current URL: {}", page.url());
 
             List<Map<String, Object>> rawJobs =
                     (List<Map<String, Object>>) page.evaluate(/* JS */ """
