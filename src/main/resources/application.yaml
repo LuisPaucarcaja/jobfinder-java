@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: ${APP_NAME:jobfinder}
+
+  cache:
+    type: redis
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:}
+      timeout: ${REDIS_TIMEOUT:60000}
+
+server:
+  port: ${PORT:8080}
+
+scraper:
+  api:
+    base-url: ${SCRAPER_API_BASE_URL:https://api.scraperapi.com}
+    api-key: ${SCRAPER_API_KEY}
+
+logging:
+  level:
+    com.paucarcaja.jobfinder.infrastructure.adapter.output.jobs: ${LOG_LEVEL:DEBUG}
