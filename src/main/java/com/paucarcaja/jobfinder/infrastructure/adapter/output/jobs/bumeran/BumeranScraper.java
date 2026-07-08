@@ -55,9 +55,16 @@ public class BumeranScraper {
                         .setSources(true)
         );
 
-        log.info("[BUMERAN] Creating page");
+        log.info("[BUMERAN] Before newPage");
+
+        long t = System.currentTimeMillis();
 
         Page page = context.newPage();
+
+        log.info(
+                "[BUMERAN] After newPage {} ms",
+                System.currentTimeMillis() - t
+        );
 
         log.info("[BUMERAN] Page created after {} ms",
                 System.currentTimeMillis() - start);
