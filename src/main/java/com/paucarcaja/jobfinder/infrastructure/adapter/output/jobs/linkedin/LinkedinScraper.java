@@ -16,18 +16,11 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class LinkedinScraper {
 
-    //private final Browser browser;
+    private final Browser browser;
     private final LinkedinUrlBuilder urlBuilder;
     private final JobSearchMapper mapper;
-    private final Browser browser;
 
-    @SuppressWarnings("unchecked")
-    public List<JobOffer> scrape2(String geoId, String keyword) {
-        //String html = scraperApiClient.fetchHtml(url);
 
-        //System.out.println(html);
-        return null;
-    }
 
     @SuppressWarnings("unchecked")
     public List<JobOffer> scrape(String geoId, String keyword) {
