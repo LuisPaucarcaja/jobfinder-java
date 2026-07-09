@@ -24,7 +24,6 @@ public class PlaywrightConfig {
                                 "--enable-logging",
                                 "--v=1"
                         ))
-
         );
 
         browser.onDisconnected(browser1 ->

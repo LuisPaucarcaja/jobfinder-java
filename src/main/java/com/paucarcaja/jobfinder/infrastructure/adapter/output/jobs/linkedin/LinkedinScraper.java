@@ -4,6 +4,7 @@ import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.WaitUntilState;
 import com.paucarcaja.jobfinder.domain.model.JobOffer;
 import com.paucarcaja.jobfinder.infrastructure.adapter.output.mapper.JobSearchMapper;
+import com.paucarcaja.jobfinder.infrastructure.config.PlaywrightManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -19,6 +20,7 @@ public class LinkedinScraper {
     private final Browser browser;
     private final LinkedinUrlBuilder urlBuilder;
     private final JobSearchMapper mapper;
+    private final PlaywrightManager playwrightManager;
 
 
 
@@ -28,14 +30,7 @@ public class LinkedinScraper {
         String url = urlBuilder.build(geoId, keyword);
         log.debug("[LINKEDIN] Target URL built: {}", url);
 
-        BrowserContext context = browser.newContext(
-                new Browser.NewContextOptions()
-                        .setUserAgent(
-                                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
-                                        "AppleWebKit/537.36 (KHTML, like Gecko) " +
-                                        "Chrome/122.0.0.0 Safari/537.36"
-                        )
-        );
+        BrowserContext context = playwrightManager.createContext();
 
         Page page = context.newPage();
 
@@ -107,7 +102,7 @@ public class LinkedinScraper {
             );
             throw ex;
         } finally {
-            context.close();
+            playwrightManager.closeContext(context);
         }
     }
 

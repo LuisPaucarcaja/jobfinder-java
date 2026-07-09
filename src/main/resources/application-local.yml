@@ -10,7 +10,7 @@ spring:
 
 app:
   cors:
-    allowed-origin: http://localhost:4200
+    allowed-origin: http://localhost:5173
 
 scraper:
   api:
