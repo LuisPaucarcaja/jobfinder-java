@@ -22,6 +22,9 @@ public class LinkedinScraper {
 
     @SuppressWarnings("unchecked")
     public List<JobOffer> scrape(String geoId, String keyword) {
+        //String html = scraperApiClient.fetchHtml(url);
+
+        //System.out.println(html);
         return null;
     }
 

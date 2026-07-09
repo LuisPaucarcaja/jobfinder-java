@@ -20,7 +20,7 @@ public class ScraperApiClient {
     public String fetchHtml(String targetUrl) {
         try {
             String scraperUrl = String.format(
-                    "%s?api_key=%s&url=%s",
+                    "%s?api_key=%s&render=true&url=%s",
                     properties.getBaseUrl(),
                     properties.getApiKey(),
                     URLEncoder.encode(targetUrl, StandardCharsets.UTF_8)
