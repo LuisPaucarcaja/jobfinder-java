@@ -6,15 +6,15 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
-//@Configuration
+@Configuration
 public class PlaywrightConfig {
 
-    //@Bean(destroyMethod = "close")
+    @Bean(destroyMethod = "close")
     public Playwright playwright() {
         return Playwright.create();
     }
 
-    //@Bean(destroyMethod = "close")
+    @Bean(destroyMethod = "close")
     public Browser browser(Playwright playwright) {
 
         Browser browser = playwright.chromium().launch(
