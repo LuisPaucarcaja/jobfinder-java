@@ -167,14 +167,6 @@ public class BumeranScraper {
 
             } finally {
 
-                try {
-                    context.tracing().stop(
-                            new Tracing.StopOptions()
-                                    .setPath(Path.of("/tmp/bumeran-trace.zip"))
-                    );
-                } catch (Exception ignored) {
-                }
-
                 context.close();
 
                 browser.close();
